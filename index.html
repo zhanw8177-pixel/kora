@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>认识 KORA — 你的 Telegram 智能中国旅行向导</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --primary: #0088cc; /* Telegram Blue */
+            --primary-hover: #0077b3;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --accent: #10b981; /* Success Green */
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 80px 0 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: var(--light);
+            clip-path: lagoon;
+            clip-path: polygon(0 100%, 100% 100%, 100% 0);
+        }
+
+        .badge {
+            background-color: rgba(0, 136, 204, 0.2);
+            color: #38bdf8;
+            border: 1px solid rgba(0, 136, 204, 0.4);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        h1 span {
+            color: #38bdf8;
+        }
+
+        .lead {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(0, 136, 204, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Section Global */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Persona Section */
+        .persona-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .persona-avatar {
+            font-size: 4rem;
+            background: #f1f5f9;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .persona-text h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: #1e293b;
+        }
+
+        /* Features Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* PK Section */
+        .pk-section {
+            background-color: #f1f5f9;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #e2e8f0;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tag-good {
+            color: var(--accent);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tag-bad {
+            color: #ef4444;
+            font-weight: 600;
+        }
+
+        /* Steps Section */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .step-number {
+            background-color: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin-bottom: 4px;
+            font-size: 1.1rem;
+        }
+
+        .step-content code {
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #e11d48;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .persona-card { flex-direction: column; text-align: center; }
+            th, td { padding: 12px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header>
+        <div class="container">
+            <span class="badge">🤖 Telegram 智能机器人</span>
+            <h1>遇见 <span>KORA</span>，你的中国旅行“本地朋友”</h1>
+            <p class="lead">拒绝照搬死板攻略，拒绝AI瞎编地址。只为你精选高品质、有性格的独立好店。</p>
+            <a href="https://t.me/Kora_china_bot" target="_blank" class="btn">
+                <i class="lucide-send"></i> 立即在 Telegram 体验 KORA
+            </a>
+        </div>
+    </header>
+
+    <!-- 核心人设 -->
+    <section class="container">
+        <div class="persona-card">
+            <div class="persona-avatar">🇨🇳</div>
+            <div class="persona-text">
+                <h3>她是谁？不仅仅是一个 AI 数据库</h3>
+                <p>KORA 的人设灵感来自一位在<b>中国、瑞士、英国</b>长大的中国女生。她走遍世界、口味国际化，但同时在中国实打实生活了数十年。她既懂中国本土的隐藏玩法，又极其明白外国朋友来华旅行时的真实需求与痛点。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能亮点 -->
+    <section class="container">
+        <h2 class="section-title">KORA 能为你做什么</h2>
+        <div class="grid">
+            <div class="card">
+                <i data-lucide="utensils" class="card-icon"></i>
+                <h3>吃喝玩乐深度挖</h3>
+                <p>餐厅、酒吧、夜生活、City Walk 路线、深夜食堂。像时尚杂志 Vogue 挑品一样，不堆砌结果，只精选最好的 2-3 家并告诉你理由。</p>
+            </div>
+            <div class="card">
+                <i data-lucide="map-pin" class="card-icon"></i>
+                <h3>本地高德实时搜</h3>
+                <p>实时调用高德地图 API，现场提供真实的店铺地址、电话、人均消费以及直达的高德导航链接，绝不瞎编。</p>
+            </div>
+            <div class="card">
+                <i data-lucide="shield-check" class="card-icon"></i>
+                <h3>精准避开游客水军</h3>
+                <p>自动帮你剔除千篇一律的全国网红连锁、空壳店和各种游客陷阱，带你体验最地道的本地生活节奏。</p>
+            </div>
+            <div class="card">
+                <i data-lucide="compass" class="card-icon"></i>
+                <h3>全能生存指南</h3>
+                <p>贴心提供微信/支付宝支付绑定、滴滴打车、地铁乘车、中文点菜指南，甚至还有提供给店员看的“实用过敏卡”。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 差异对比 -->
+    <section class="pk-section">
+        <div class="container">
+            <h2 class="section-title">为什么选择 KORA</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>对比维度</th>
+                            <th>传统 AI (ChatGPT / Claude)</th>
+                            <th>KORA 机器人</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>国内地址准确度</b></td>
+                            <td class="tag-bad">❌ 经常幻觉，瞎编地址和路线</td>
+                            <td class="tag-good">✅ 对接高德 API，地址100%真实</td>
+                        </tr>
+                        <tr>
+                            <td><b>店铺挑选标准</b></td>
+                            <td>🔍 依赖搜索引擎堆砌或大众点评人气</td>
+                            <td class="tag-good">⭐ 按品质口味精选，剔除网红空壳</td>
+                        </tr>
+                        <tr>
+                            <td><b>地图导航体验</b></td>
+                            <td class="tag-bad">❌ 推荐的 Google 地图在国内不好使</td>
+                            <td class="tag-good">🔗 直接附带高德导航链接，点开即走</td>
+                        </tr>
+                        <tr>
+                            <td><b>王牌覆盖城市</b></td>
+                            <td>🌐 泛泛而谈</td>
+                            <td class="tag-good">🏙️ 拥有超深度的<b>上海</b>独家本地数据库</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用指南 -->
+    <section class="container">
+        <h2 class="section-title">如何开始使用</h2>
+        <div class="steps">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>准备环境并下载软件</h4>
+                    <p>确保网络环境正常，下载并注册国际主流通讯软件 <b>Telegram (电报)</b>。</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>搜索并关注 KORA</h4>
+                    <p>在 Telegram 顶部的搜索框中输入 <code>@Kora_china_bot</code> 并点击进入。</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>一键开启对话</h4>
+                    <p>点击底部的 <code>/start</code> 激活机器人，告诉她你在哪个城市（例如输入“上海”），立刻开启你的纯正本地探索之旅！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 KORA Intro Page. 快速交付测试作业演示.</p>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons 渲染脚本 -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
