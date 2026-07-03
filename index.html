@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>认识 KORA — 你的 Telegram 智能中国旅行向导</title>
+    <title>认识 KORA — 你的 Telegram 智能中国旅行向导 / Meet KORA — Your Telegram AI Travel Guide to China</title>
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
     <style>
         :root {
@@ -33,26 +33,43 @@
             padding: 0 20px;
         }
 
+        /* Language Switcher Navbar */
+        .nav {
+            background-color: #0f172a;
+            padding: 15px 0;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+        .lang-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
         /* Hero Section */
         header {
             background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
             color: white;
-            padding: 80px 0 60px 0;
+            padding: 60px 0 60px 0;
             text-align: center;
             position: relative;
-            overflow: hidden;
-        }
-
-        header::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 40px;
-            background: var(--light);
-            clip-path: lagoon;
-            clip-path: polygon(0 100%, 100% 100%, 100% 0);
         }
 
         .badge {
@@ -81,7 +98,7 @@
         .lead {
             font-size: 1.25rem;
             color: #94a3b8;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto 30px auto;
         }
 
@@ -132,7 +149,7 @@
             background: white;
             border-radius: 16px;
             padding: 30px;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             display: flex;
             align-items: center;
             gap: 30px;
@@ -215,16 +232,9 @@
             font-weight: 700;
         }
 
-        tr:last-child td {
-            border-bottom: none;
-        }
-
         .tag-good {
             color: var(--accent);
             font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
         }
 
         .tag-bad {
@@ -285,10 +295,17 @@
             text-align: center;
             padding: 40px 0;
             font-size: 0.9rem;
-            border-top: 1px solid #1e293b;
         }
 
-        /* Responsive */
+        /* Language Display Logic */
+        [lang="en"] { display: none !important; }
+        
+        body.lang-en [lang="zh"] { display: none !important; }
+        body.lang-en [lang="en"] { display: block !important; }
+        body.lang-en tr[lang="en"] { display: table-row !important; }
+        body.lang-en span[lang="en"] { display: inline !important; }
+        body.lang-en i[lang="en"] { display: inline-block !important; }
+
         @media (max-width: 768px) {
             h1 { font-size: 2rem; }
             .persona-card { flex-direction: column; text-align: center; }
@@ -298,89 +315,142 @@
 </head>
 <body>
 
+    <!-- 顶部导航栏：切换语言 -->
+    <nav class="nav">
+        <div class="container nav-container">
+            <button class="lang-btn active" onclick="switchLang('zh')">🇨🇳 中文</button>
+            <button class="lang-btn" onclick="switchLang('en')">🇬🇧 English</button>
+        </div>
+    </nav>
+
     <!-- Hero Section -->
     <header>
         <div class="container">
-            <span class="badge">🤖 Telegram 智能机器人</span>
-            <h1>遇见 <span>KORA</span>，你的中国旅行“本地朋友”</h1>
-            <p class="lead">拒绝照搬死板攻略，拒绝AI瞎编地址。只为你精选高品质、有性格的独立好店。</p>
+            <span class="badge" lang="zh">🤖 Telegram 智能机器人</span>
+            <span class="badge" lang="en">🤖 Telegram Smart Bot</span>
+            
+            <h1 lang="zh">遇见 <span>KORA</span>，你的中国旅行“本地朋友”</h1>
+            <h1 lang="en">Meet <span>KORA</span>, Your "Local Friend" for Traveling in China</h1>
+            
+            <p class="lead" lang="zh">拒绝照搬死板攻略，拒绝 AI 瞎编地址。只为你精选高品质、有性格的独立好店。</p>
+            <p class="lead" lang="en">No generic tourist guides. No AI hallucinations. Get curated, high-quality, independent local spots right in your chat.</p>
+            
             <a href="https://t.me/Kora_china_bot" target="_blank" class="btn">
-                <i class="lucide-send"></i> 立即在 Telegram 体验 KORA
+                <i class="lucide-send"></i> 
+                <span lang="zh">立即在 Telegram 体验 KORA</span>
+                <span lang="en">Chat with KORA on Telegram</span>
             </a>
         </div>
     </header>
 
-    <!-- 核心人设 -->
+    <!-- 核心人设 / Persona -->
     <section class="container">
         <div class="persona-card">
             <div class="persona-avatar">🇨🇳</div>
-            <div class="persona-text">
+            <div class="persona-text" lang="zh">
                 <h3>她是谁？不仅仅是一个 AI 数据库</h3>
                 <p>KORA 的人设灵感来自一位在<b>中国、瑞士、英国</b>长大的中国女生。她走遍世界、口味国际化，但同时在中国实打实生活了数十年。她既懂中国本土的隐藏玩法，又极其明白外国朋友来华旅行时的真实需求与痛点。</p>
             </div>
+            <div class="persona-text" lang="en">
+                <h3>Who is KORA? More than just an AI database</h3>
+                <p>Inspired by a Chinese girl raised in <b>China, Switzerland, and the UK</b>. She has a global perspective and sophisticated taste, yet has lived in China for decades. She deeply understands both local hidden gems and the real pain points expats face when navigating China.</p>
+            </div>
         </div>
     </section>
 
-    <!-- 功能亮点 -->
+    <!-- 功能亮点 / Features -->
     <section class="container">
-        <h2 class="section-title">KORA 能为你做什么</h2>
+        <h2 class="section-title"><span lang="zh">KORA 能为你做什么</span><span lang="en">What KORA Can Do For You</span></h2>
         <div class="grid">
             <div class="card">
                 <i data-lucide="utensils" class="card-icon"></i>
-                <h3>吃喝玩乐深度挖</h3>
-                <p>餐厅、酒吧、夜生活、City Walk 路线、深夜食堂。像时尚杂志 Vogue 挑品一样，不堆砌结果，只精选最好的 2-3 家并告诉你理由。</p>
+                <h3 lang="zh">吃喝玩乐深度挖</h3>
+                <h3 lang="en">Curated Exploration</h3>
+                <p lang="zh">餐厅、酒吧、夜生活、City Walk。像 Vogue 杂志一样不堆砌结果，只精选最好的 2-3 家并告诉你理由。</p>
+                <p lang="en">Restaurants, bars, nightlife, and City Walks. Curated like Vogue—no overwhelming search results, just the top 2-3 handpicked spots with reasons why.</p>
             </div>
             <div class="card">
                 <i data-lucide="map-pin" class="card-icon"></i>
-                <h3>本地高德实时搜</h3>
-                <p>实时调用高德地图 API，现场提供真实的店铺地址、电话、人均消费以及直达的高德导航链接，绝不瞎编。</p>
+                <h3 lang="zh">本地高德实时搜</h3>
+                <h3 lang="en">Real-time Amap API</h3>
+                <p lang="zh">实时调用高德地图 API，现场提供真实的店铺地址、电话以及直达的高德导航链接，绝不瞎编。</p>
+                <p lang="en">Integrated with China's local Amap (Gaode) API. Provides 100% real addresses, phone numbers, and direct navigation links with zero hallucination.</p>
             </div>
             <div class="card">
                 <i data-lucide="shield-check" class="card-icon"></i>
-                <h3>精准避开游客水军</h3>
-                <p>自动帮你剔除千篇一律的全国网红连锁、空壳店和各种游客陷阱，带你体验最地道的本地生活节奏。</p>
+                <h3 lang="zh">精准避开游客水军</h3>
+                <h3 lang="en">No Tourist Traps</h3>
+                <p lang="zh">自动帮你剔除千篇一律的全国网红连锁、空壳店和各种游客陷阱，带你体验最地道的本地生活节奏。</p>
+                <p lang="en">Filters out standard commercial chains, fake hype, and tourist traps, guiding you to experience authentic local vibes.</p>
             </div>
             <div class="card">
                 <i data-lucide="compass" class="card-icon"></i>
-                <h3>全能生存指南</h3>
-                <p>贴心提供微信/支付宝支付绑定、滴滴打车、地铁乘车、中文点菜指南，甚至还有提供给店员看的“实用过敏卡”。</p>
+                <h3 lang="zh">全能生存指南</h3>
+                <h3 lang="en">Survival Toolkit</h3>
+                <p lang="zh">贴心提供微信/支付宝支付绑定、打车、地铁乘车、中文点菜指南，甚至还有提供给店员看的“实用过敏卡”。</p>
+                <p lang="en">Assists with WeChat/Alipay setup, Didi taxi hailing, subway navigation, menu translation, and even customized "allergy cards" for waiters.</p>
             </div>
         </div>
     </section>
 
-    <!-- 差异对比 -->
+    <!-- 差异对比 / PK Section -->
     <section class="pk-section">
         <div class="container">
-            <h2 class="section-title">为什么选择 KORA</h2>
+            <h2 class="section-title"><span lang="zh">为什么选择 KORA</span><span lang="en">Why Choose KORA</span></h2>
             <div class="table-wrapper">
                 <table>
                     <thead>
-                        <tr>
+                        <tr lang="zh">
                             <th>对比维度</th>
                             <th>传统 AI (ChatGPT / Claude)</th>
                             <th>KORA 机器人</th>
                         </tr>
+                        <tr lang="en">
+                            <th>Dimension</th>
+                            <th>Traditional AI (ChatGPT / Claude)</th>
+                            <th>KORA Bot</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr lang="zh">
                             <td><b>国内地址准确度</b></td>
                             <td class="tag-bad">❌ 经常幻觉，瞎编地址和路线</td>
                             <td class="tag-good">✅ 对接高德 API，地址100%真实</td>
                         </tr>
-                        <tr>
+                        <tr lang="en">
+                            <td><b>Address Accuracy</b></td>
+                            <td class="tag-bad">❌ Severe hallucinations; fake addresses</td>
+                            <td class="tag-good">✅ 100% accurate via local Amap API</td>
+                        </tr>
+                        <tr lang="zh">
                             <td><b>店铺挑选标准</b></td>
                             <td>🔍 依赖搜索引擎堆砌或大众点评人气</td>
                             <td class="tag-good">⭐ 按品质口味精选，剔除网红空壳</td>
                         </tr>
-                        <tr>
+                        <tr lang="en">
+                            <td><b>Selection Standard</b></td>
+                            <td>🔍 Scrapes generic web results or paid ads</td>
+                            <td class="tag-good">⭐ Quality & taste driven, zero commercial hype</td>
+                        </tr>
+                        <tr lang="zh">
                             <td><b>地图导航体验</b></td>
                             <td class="tag-bad">❌ 推荐的 Google 地图在国内不好使</td>
                             <td class="tag-good">🔗 直接附带高德导航链接，点开即走</td>
                         </tr>
-                        <tr>
+                        <tr lang="en">
+                            <td><b>Map Integration</b></td>
+                            <td class="tag-bad">❌ Google Maps breaks inside mainland China</td>
+                            <td class="tag-good">🔗 Seamless one-click Amap navigation links</td>
+                        </tr>
+                        <tr lang="zh">
                             <td><b>王牌覆盖城市</b></td>
                             <td>🌐 泛泛而谈</td>
                             <td class="tag-good">🏙️ 拥有超深度的<b>上海</b>独家本地数据库</td>
+                        </tr>
+                        <tr lang="en">
+                            <td><b>Top Featured City</b></td>
+                            <td>🌐 Generic overviews</td>
+                            <td class="tag-good">🏙️ Ultra-deep exclusive database for <b>Shanghai</b></td>
                         </tr>
                     </tbody>
                 </table>
@@ -388,29 +458,35 @@
         </div>
     </section>
 
-    <!-- 使用指南 -->
+    <!-- 使用指南 / How to Use -->
     <section class="container">
-        <h2 class="section-title">如何开始使用</h2>
+        <h2 class="section-title"><span lang="zh">如何开始使用</span><span lang="en">How to Get Started</span></h2>
         <div class="steps">
             <div class="step-item">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                    <h4>准备环境并下载软件</h4>
-                    <p>确保网络环境正常，下载并注册国际主流通讯软件 <b>Telegram (电报)</b>。</p>
+                    <h4 lang="zh">准备环境并下载软件</h4>
+                    <h4 lang="en">Download Telegram</h4>
+                    <p lang="zh">确保网络环境正常，下载并注册国际主流通讯软件 <b>Telegram (电报)</b>。</p>
+                    <p lang="en">Make sure your network is ready, then download and sign up on <b>Telegram</b>.</p>
                 </div>
             </div>
             <div class="step-item">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                    <h4>搜索并关注 KORA</h4>
-                    <p>在 Telegram 顶部的搜索框中输入 <code>@Kora_china_bot</code> 并点击进入。</p>
+                    <h4 lang="zh">搜索并关注 KORA</h4>
+                    <h4 lang="en">Search KORA</h4>
+                    <p lang="zh">在 Telegram 顶部的搜索框中输入 <code>@Kora_china_bot</code> 并点击进入。</p>
+                    <p lang="en">Search for <code>@Kora_china_bot</code> in the top search bar of Telegram and enter the chat.</p>
                 </div>
             </div>
             <div class="step-item">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                    <h4>一键开启对话</h4>
-                    <p>点击底部的 <code>/start</code> 激活机器人，告诉她你在哪个城市（例如输入“上海”），立刻开启你的纯正本地探索之旅！</p>
+                    <h4 lang="zh">一键开启对话</h4>
+                    <h4 lang="en">Start Chatting</h4>
+                    <p lang="zh">点击底部的 <code>/start</code> 激活机器人，告诉她你在哪个城市（例如输入“上海”），立刻开启你的纯正本地探索之旅！</p>
+                    <p lang="en">Click <code>/start</code> at the bottom, type your location (e.g., "Shanghai"), and enjoy your tailor-made local exploration!</p>
                 </div>
             </div>
         </div>
@@ -419,12 +495,28 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>© 2026 KORA Intro Page. 快速交付测试作业演示.</p>
+            <p>© 2026 KORA Intro Page.</p>
         </div>
     </footer>
 
-    <!-- Lucide Icons 渲染脚本 -->
+    <!-- 切换语言的简易 JavaScript 逻辑 -->
     <script>
+        function switchLang(lang) {
+            const body = document.body;
+            const buttons = document.querySelectorAll('.lang-btn');
+            
+            // 切换高亮按钮
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (lang === 'en') {
+                body.classList.add('lang-en');
+                event.target.classList.add('active');
+            } else {
+                body.classList.remove('lang-en');
+                event.target.classList.add('active');
+            }
+        }
+        
+        // 初始化图标
         lucide.createIcons();
     </script>
 </body>
